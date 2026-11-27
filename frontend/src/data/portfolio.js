@@ -240,7 +240,7 @@ export const certificateData = [
     issuer: "Infynow Software Solutions LLP",
     issuedAt: "Dec 2025 - Jun 2026",
     pdfUrl:
-      "https://drive.google.com/file/d/1WBY7sJSXYc6tvMrmhx4bvTgQIXZktX8O/view?usp=sharing",
+      "https://drive.google.com/file/d/1hUnCRvct_z47ut_jN4_Wo7qUdLTGkUPW/view?usp=sharing",
     verificationUrl: null,
     notes: "6-months course",
   },

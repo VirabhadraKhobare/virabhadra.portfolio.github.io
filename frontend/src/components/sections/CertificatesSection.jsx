@@ -6,17 +6,27 @@ import { GlassCard } from "../ui/GlassCard.jsx";
 import { SectionHeading } from "../ui/SectionHeading.jsx";
 import { Modal } from "../ui/Modal.jsx";
 
+const getDriveFileId = (pdfUrl) => {
+  const driveMatch = pdfUrl?.match(/\/d\/([^/?#]+)|[?&]id=([^&]+)/);
+  return driveMatch?.[1] || driveMatch?.[2] || null;
+};
+
 const getCertificatePreviewUrl = (certificate) => {
   if (certificate.thumbnailUrl) {
     return certificate.thumbnailUrl;
   }
 
-  const driveMatch = certificate.pdfUrl?.match(/\/d\/([^/]+)|[?&]id=([^&]+)/);
-  const fileId = driveMatch?.[1] || driveMatch?.[2];
+  const fileId = getDriveFileId(certificate.pdfUrl);
 
   return fileId
     ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`
     : null;
+};
+
+const getCertificateEmbedUrl = (certificate) => {
+  if (certificate.thumbnailUrl) return null;
+  const fileId = getDriveFileId(certificate.pdfUrl);
+  return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
 };
 
 const getCertificateVerificationUrl = (certificate) =>
@@ -24,6 +34,7 @@ const getCertificateVerificationUrl = (certificate) =>
 
 export const CertificatesSection = () => {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [cardPreviewFailed, setCardPreviewFailed] = useState({});
 
   return (
     <section id="certificates" className="section-shell py-20 md:py-28">
@@ -44,12 +55,19 @@ export const CertificatesSection = () => {
               transition={{ delay: index * 0.08 }}
             >
               <GlassCard className="overflow-hidden p-0">
-                {getCertificatePreviewUrl(certificate) ? (
+                {getCertificatePreviewUrl(certificate) &&
+                !cardPreviewFailed[certificate.title] ? (
                   <img
                     src={getCertificatePreviewUrl(certificate)}
                     alt={certificate.title}
                     loading="lazy"
                     decoding="async"
+                    onError={() =>
+                      setCardPreviewFailed((prev) => ({
+                        ...prev,
+                        [certificate.title]: true,
+                      }))
+                    }
                     className="h-48 w-full object-cover object-top sm:h-52"
                   />
                 ) : (
@@ -103,7 +121,15 @@ export const CertificatesSection = () => {
         >
           {selectedCertificate ? (
             <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-              {getCertificatePreviewUrl(selectedCertificate) ? (
+              {getCertificateEmbedUrl(selectedCertificate) ? (
+                <iframe
+                  src={getCertificateEmbedUrl(selectedCertificate)}
+                  title={selectedCertificate.title}
+                  allow="autoplay"
+                  loading="lazy"
+                  className="h-full min-h-[28rem] w-full rounded-2xl border-0 bg-black/20"
+                />
+              ) : getCertificatePreviewUrl(selectedCertificate) ? (
                 <img
                   src={getCertificatePreviewUrl(selectedCertificate)}
                   alt={selectedCertificate.title}
