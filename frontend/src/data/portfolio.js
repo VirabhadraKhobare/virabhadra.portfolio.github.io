@@ -124,6 +124,69 @@ export const projectData = [
       "Improved operational efficiency by 30%",
     ],
   },
+  {
+    title: "VLoop Rewards",
+    category: "Full Stack · MERN",
+    description:
+      "Built a full-stack user profile and rewards platform from the ground up covering secure authentication (HTTP-only cookie sessions), a dynamic user dashboard, a wallet and reward economy with a server-owned 1,000 XP level-progression rule, achievements, referrals, withdrawals, and a full admin back office with live metrics, user suspension/restore, payout review, and audit logging.",
+    tech: [
+      "React.js",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "bcrypt",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/VirabhadraKhobare/vk_veloop_rewards",
+    featured: false,
+    impact: [
+      "Complete auth, wallet, achievements, referrals & withdrawal flows",
+      "Admin panel with live metrics, paginated user search and audit logging",
+      "Security hardening — hashing, validation, rate limiting",
+    ],
+  },
+  {
+    title: "Slack AI Agent",
+    category: "AI Agent · Node.js + OpenAI",
+    description:
+      "Developed an intelligent Slack bot that automatically detects new community member joins, researches them using multiple sources (GitHub, company websites) with OpenAI and Langchain, then analyzes their fit for a commercial product with GPT-4 and posts formatted fit-score reports to a private Slack channel.",
+    tech: [
+      "Node.js",
+      "Express.js",
+      "OpenAI API",
+      "Langchain",
+      "GPT-4",
+      "Slack API",
+      "Socket Mode",
+      "PostgreSQL",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/VirabhadraKhobare/vk-slack-ai-agent",
+    featured: false,
+    impact: [
+      "Automatic member detection with AI-powered research & fit scoring",
+      "PostgreSQL persistence of all analyses for audit trail",
+      "Production-ready deployment on Render.com",
+    ],
+  },
+  {
+    title: "QuickKart",
+    category: "Frontend · Quick-Commerce UI",
+    description:
+      "Designed a responsive grocery quick-commerce storefront concept with product categories, promotional banners, product cards, a product-details page, an off-canvas cart with bill summary, mobile-number login modal, and a location selector persisted in local storage.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Bootstrap 5.3", "Bootstrap Icons", "Font Awesome"],
+    liveUrl: null,
+    githubUrl: "https://github.com/VirabhadraKhobare/QuickKart-Website",
+    featured: false,
+    impact: [
+      "Fully responsive storefront for desktop, tablet and mobile",
+      "Smooth-scroll horizontal product browsing",
+      "Cart, login and product-details interface modals",
+    ],
+  },
 ];
 
 export const experienceData = [

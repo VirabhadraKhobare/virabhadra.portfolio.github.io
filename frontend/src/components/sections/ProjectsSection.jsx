@@ -100,12 +100,14 @@ export const ProjectsSection = () => {
                   ))}
                 </div>
                 <div className="mt-6 flex items-center gap-3">
-                  <a
-                    href={project.liveUrl}
-                    className="control-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition hover:scale-105 focus-ring"
-                  >
-                    Live Demo <ArrowUpRight size={16} />
-                  </a>
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      className="control-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition hover:scale-105 focus-ring"
+                    >
+                      Live Demo <ArrowUpRight size={16} />
+                    </a>
+                  ) : null}
                   <a
                     href={project.githubUrl}
                     className="control-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition focus-ring"
